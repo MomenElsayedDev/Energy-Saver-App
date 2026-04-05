@@ -1,0 +1,127 @@
+/* public/css/settings.css */
+
+.settings-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+/* ─── Settings Nav ──────────────────────────────────────────────────────────── */
+.settings-nav {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem;
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: calc(var(--nav-height) + 1rem);
+}
+
+.settings-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.7rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: all var(--transition);
+  cursor: pointer;
+}
+
+.settings-nav-link:hover {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.settings-nav-link.active {
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  font-weight: 600;
+}
+
+/* ─── Settings Content ──────────────────────────────────────────────────────── */
+.settings-content { min-width: 0; }
+
+/* ─── Toggle List ───────────────────────────────────────────────────────────── */
+.toggle-list { display: flex; flex-direction: column; gap: 0; }
+
+.toggle-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--border);
+  gap: 1rem;
+}
+
+.toggle-item:last-child { border-bottom: none; }
+
+.toggle-info { flex: 1; }
+.toggle-label { display: block; font-size: 0.9rem; font-weight: 500; color: var(--text); }
+.toggle-desc { display: block; font-size: 0.8rem; color: var(--text-muted); margin-top: 0.15rem; }
+
+/* ─── Theme Selector ────────────────────────────────────────────────────────── */
+.theme-selector {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.theme-option { cursor: pointer; }
+.theme-option input { display: none; }
+
+.theme-preview {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all var(--transition);
+}
+
+.theme-option:has(input:checked) .theme-preview,
+.theme-option.active .theme-preview {
+  border-color: var(--primary);
+  background: var(--primary-light);
+  color: var(--primary-dark);
+}
+
+/* ─── Account Info ──────────────────────────────────────────────────────────── */
+.account-info {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.account-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: white;
+  font-size: 1.25rem;
+  font-weight: 800;
+  font-family: var(--font-display);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.account-details h3 { font-size: 1.1rem; margin-bottom: 0.25rem; }
+.account-details p { font-size: 0.875rem; color: var(--text-muted); }
+.account-actions { display: flex; gap: 0.75rem; }
+
+@media (max-width: 768px) {
+  .settings-layout { grid-template-columns: 1fr; }
+  .settings-nav { position: static; }
+}
